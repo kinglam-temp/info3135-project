@@ -58,3 +58,21 @@ CREATE TABLE Products (
         FOREIGN KEY (supplier_id)
         REFERENCES suppliers(supplier_id)
 );
+-- Creates Stock Movements table
+CREATE TABLE Stock_Movements (
+    movement_id INT UNSIGNED AUTO_INCREMENT NOT NULL PRIMARY KEY,
+    product_id INT UNSIGNED NOT NULL,
+    user_id INT UNSIGNED NOT NULL,
+    movement_type ENUM('stock_in', 'stock_out', 'adjustment') NOT NULL,
+    description TEXT NULL,
+    quantity INT UNSIGNED NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT FK_Users
+        FOREIGN KEY (user_id)
+        REFERENCES users(user_id),
+
+    CONSTRAINT FK_Products
+        FOREIGN KEY (product_id)
+        REFERENCES products(product_id)
+);
