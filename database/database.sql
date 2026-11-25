@@ -1,0 +1,60 @@
+-- Creates database
+CREATE DATABASE inventory_management;
+USE inventory_management;
+-- Creates Roles table
+CREATE TABLE Roles (
+    role_id INT UNSIGNED AUTO_INCREMENT NOT NULL PRIMARY KEY,
+    role_name VARCHAR(50) NOT NULL UNIQUE
+);
+-- Creates Users table
+CREATE TABLE Users (
+    user_id INT UNSIGNED AUTO_INCREMENT NOT NULL PRIMARY KEY,
+    role_id INT UNSIGNED NOT NULL,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    phone VARCHAR(30),
+    password_hash VARCHAR(255) NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT FK_Roles
+        FOREIGN KEY (role_id)
+        REFERENCES roles(role_id)
+);
+-- Creates Categories table
+CREATE TABLE Categories (
+    category_id INT UNSIGNED AUTO_INCREMENT NOT NULL PRIMARY KEY,
+    category_name VARCHAR(100) NOT NULL UNIQUE,
+    description TEXT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+-- Creates Suppliers table
+CREATE TABLE Suppliers (
+    supplier_id INT UNSIGNED AUTO_INCREMENT NOT NULL PRIMARY KEY,
+    supplier_name VARCHAR(100) NOT NULL,
+    contact_name VARCHAR(100),
+    email VARCHAR(255),
+    phone VARCHAR(30),
+    address VARCHAR(255),
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+-- Creates Products table
+CREATE TABLE Products (
+    product_id INT UNSIGNED AUTO_INCREMENT NOT NULL PRIMARY KEY,
+    category_id INT UNSIGNED NOT NULL,
+    supplier_id INT UNSIGNED NOT NULL,
+    product_name VARCHAR(150) NOT NULL,
+    sku VARCHAR(100) NOT NULL UNIQUE,
+    description TEXT NULL,
+    unit_price DECIMAL(10,2) NOT NULL,
+    quantity INT UNSIGNED NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT FK_Categories
+        FOREIGN KEY (category_id)
+        REFERENCES categories(category_id),
+
+    CONSTRAINT FK_Suppliers
+        FOREIGN KEY (supplier_id)
+        REFERENCES suppliers(supplier_id)
+);
