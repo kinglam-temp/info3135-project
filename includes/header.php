@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inventory Management System</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/info3135-project/assets/css/style.css">
+</head>
+<body>
+
+<header class="d-flex justify-content-between align-items-center p-4">
+    <h2>Inventory Management System</h2>
+
+    <div>
+        <p>Username | Logout</p>
+    </div>
+</header>
+<div class="container-fluid">
+    <div class="row">
