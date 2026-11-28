@@ -4,7 +4,7 @@ require_once "../config/db_connect.php";
 
 $first_name = $last_name = $email = $password = $confirm_password = "";
 $first_name_err = $last_name_err = $email_err = $password_err = $confirm_password_err = "";
-$register_success = $register_err = "";
+$register_err = "";
 $role_id = ""; 
 
 if($_SERVER["REQUEST_METHOD"] == "POST"){
@@ -62,7 +62,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         }
     }
 
-    if(empty($first_name_err) && empty($last_name_err) && empty($email_err) && empty($password_err) && empty($confirm_password_err)){
+    if(empty($first_name_err) && empty($last_name_err) && empty($email_err) && empty($password_err) && empty($confirm_password_err) && empty($register_err)){
         $sql = "SELECT role_id FROM roles WHERE role_name = :role_name";
         try {
             $stmt = $pdo->prepare($sql);
@@ -77,9 +77,10 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                 ':last_name' => $last_name, 
                 ':email' => $email, 
                 ':password_hash' => $password_hash]);
-                $register_success = "Registration successful!";
                 $first_name = $last_name = $email = "";
                 $password = $confirm_password = "";
+                header("Location: login.php");
+                exit;
             } else {
                 $register_err = "Unable to assign default user role.";
             }
@@ -108,17 +109,17 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
             <div class="form-group">
                 <label>First Name</label>
-                <input type="text" name="first_name" class="form-control <?php echo (!empty($first_name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo $first_name; ?>">
+                <input type="text" name="first_name" class="form-control <?php echo (!empty($first_name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($first_name); ?>">
                 <span class="invalid-feedback"><?php echo $first_name_err; ?></span>
             </div>
             <div class="form-group">
                 <label>Last Name</label>
-                <input type="text" name="last_name" class="form-control <?php echo (!empty($last_name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo $last_name; ?>">
+                <input type="text" name="last_name" class="form-control <?php echo (!empty($last_name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($last_name); ?>">
                 <span class="invalid-feedback"><?php echo $last_name_err; ?></span>
             </div>
             <div class="form-group">
                 <label>Email</label>
-                <input type="email" name="email" class="form-control <?php echo (!empty($email_err)) ? 'is-invalid' : ''; ?>" value="<?php echo $email; ?>">
+                <input type="email" name="email" class="form-control <?php echo (!empty($email_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($email); ?>">
                 <span class="invalid-feedback"><?php echo $email_err; ?></span>
             </div>    
             <div class="form-group">
@@ -137,7 +138,6 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
             </div>
             <p>Already have an account? <a href="login.php">Login here</a>.</p>
             <p class="text-danger"><?php echo $register_err; ?></p>
-            <p><?php echo $register_success;?></p>
         </form>
     </div>    
 </body>

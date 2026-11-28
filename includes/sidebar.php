@@ -1,10 +1,12 @@
 <aside class="col-md-2">
     <nav class="nav flex-column">
-        <a class="nav-link" href="#">Dashboard</a>
-        <a class="nav-link" href="#">Products</a>
-        <a class="nav-link" href="#">Categories</a>
-        <a class="nav-link" href="#">Suppliers</a>
-        <a class="nav-link" href="#">Stock Movements</a>
-        <a class="nav-link" href="#">Users (Admin)</a>
+        <a href="../pages/index.php">Dashboard</a>
+        <a href="../products/index.php">Products</a>
+        <a href="../categories/index.php">Categories</a>
+        <a href="../suppliers/index.php">Suppliers</a>
+        <a href="../stock_movements/index.php">Stock Movements</a>
+        <?php if ($_SESSION["role_name"] === "Admin"): ?>
+            <a class="nav-link" href="../pages/users.php">Users</a>
+        <?php endif; ?>
     </nav>
 </aside>

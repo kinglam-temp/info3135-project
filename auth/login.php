@@ -25,10 +25,12 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         $password = trim($_POST["password"]);
     }
 
-    if(empty($email_err) && empty($password_err)){
-        $sql = "SELECT user_id, role_id, first_name, last_name, email, password_hash
+    if(empty($email_err) && empty($password_err) && empty($login_err)){
+        $sql = "SELECT users.user_id, users.role_id, roles.role_name,
+        users.first_name, users.last_name, users.email, users.password_hash
         FROM users
-        WHERE email = :email";
+        JOIN roles ON users.role_id = roles.role_id
+        WHERE users.email = :email";
         try {
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':email' => $email]);
@@ -36,7 +38,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
             if ($user && password_verify($password, $user['password_hash'])) {
                 session_regenerate_id(true);
                 $_SESSION['user_id'] = $user['user_id'];
-                $_SESSION['role_id'] = $user['role_id'];
+                $_SESSION["role_name"] = $user["role_name"];
                 $_SESSION['first_name'] = $user['first_name'];
                 $_SESSION['last_name'] = $user['last_name'];
                 header("Location: ../index.php");
@@ -77,7 +79,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
             <div class="form-group">
                 <label>Email</label>
-                <input type="email" name="email" class="form-control <?php echo (!empty($email_err)) ? 'is-invalid' : ''; ?>" value="<?php echo $email; ?>">
+                <input type="email" name="email" class="form-control <?php echo (!empty($email_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($email); ?>">
                 <span class="invalid-feedback"><?php echo $email_err; ?></span>
             </div>    
             <div class="form-group">
