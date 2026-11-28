@@ -19,8 +19,12 @@
 <header class="d-flex justify-content-between align-items-center p-4">
     <h2>Inventory Management System</h2>
 
-    <div>
-        <p>Username | Logout</p>
+    <div class="d-flex align-items-center gap-2">
+    <p class="mb-0">
+        <?php echo htmlspecialchars($_SESSION["first_name"] . " " . $_SESSION["last_name"]); ?>
+    </p>
+    <span class="text-secondary">|</span>
+    <a class="nav-link text-danger p-0" href="auth/logout.php">Logout</a>
     </div>
 </header>
 <div class="container-fluid">
