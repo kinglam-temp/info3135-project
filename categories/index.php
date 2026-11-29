@@ -52,8 +52,12 @@ try {
                                     <a href="edit.php?id=<?= $category["category_id"] ?>"
                                        class="btn btn-sm btn-warning">Edit</a>
 
-                                    <a href="delete.php?id=<?= $category["category_id"] ?>"
-                                       class="btn btn-sm btn-danger">Delete</a>
+                                    <form action="delete.php" method="post">
+                                        <input type="hidden" name="category_id" value="<?= $category["category_id"] ?>">
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            Delete
+                                        </button>
+                                    </form>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

@@ -1,6 +1,6 @@
-<?php require_once 'includes/auth_check.php';?>
-<?php require_once 'includes/header.php'; ?>
-<?php require_once 'includes/sidebar.php'; ?>
+<?php require_once '../includes/auth_check.php';?>
+<?php require_once '../includes/header.php'; ?>
+<?php require_once '../includes/sidebar.php'; ?>
 <main class="col-md-10">
     <h1 class="mb-4">Dashboard</h1>
 

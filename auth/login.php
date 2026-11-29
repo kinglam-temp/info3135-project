@@ -41,7 +41,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                 $_SESSION["role_name"] = $user["role_name"];
                 $_SESSION['first_name'] = $user['first_name'];
                 $_SESSION['last_name'] = $user['last_name'];
-                header("Location: ../index.php");
+                header("Location: ../pages/index.php");
                 exit;
             } else {
                 $login_err = "Invalid email or password.";
