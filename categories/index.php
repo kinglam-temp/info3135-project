@@ -1,11 +1,14 @@
 <?php
 require_once "../includes/auth_check.php";
+require_once "../includes/flash_messages.php";
 require_once "../includes/header.php";
 require_once "../includes/sidebar.php";
 require_once "../config/db_connect.php";
 
+
 $categories = [];
 $category_err = "";
+
 
 $sql = "SELECT category_id, category_name, description, created_at
         FROM categories
@@ -23,6 +26,7 @@ try {
 <main class="col-md-10">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1>Categories</h1>
+        <?php display_flash_message('category');?>
         <a href="create.php" class="btn btn-primary">Add Category</a>
     </div>
     <?php if (!empty($category_err)): ?>
@@ -49,15 +53,17 @@ try {
                                 <td><?= htmlspecialchars($category["description"] ?? "") ?></td>
                                 <td><?= htmlspecialchars($category["created_at"]) ?></td>
                                 <td>
-                                    <a href="edit.php?id=<?= $category["category_id"] ?>"
-                                       class="btn btn-sm btn-warning">Edit</a>
+                                    <div class="d-flex gap-2">
+                                        <a href="edit.php?id=<?= $category["category_id"] ?>"
+                                            class="btn btn-sm btn-warning">Edit</a>
 
-                                    <form action="delete.php" method="post">
-                                        <input type="hidden" name="category_id" value="<?= $category["category_id"] ?>">
-                                        <button type="submit" class="btn btn-sm btn-danger">
-                                            Delete
-                                        </button>
-                                    </form>
+                                        <form action="delete.php" method="post" onsubmit="return confirm('Are you sure you want to delete this category?');">
+                                            <input type="hidden" name="category_id" value="<?= $category["category_id"] ?>">
+                                            <button type="submit" class="btn btn-sm btn-danger">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

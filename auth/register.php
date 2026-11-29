@@ -27,8 +27,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)){
         $email_err = "Email must be in correct format";
     } else {
+        $sql = "SELECT user_id FROM users WHERE email = :email";
         try {
-            $sql = "SELECT user_id FROM users WHERE email = :email";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':email' => $email]);
 
