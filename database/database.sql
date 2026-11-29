@@ -12,7 +12,8 @@ CREATE TABLE Users (
     role_id INT UNSIGNED NOT NULL,
     first_name VARCHAR(50) NOT NULL,
     last_name VARCHAR(50) NOT NULL,
-    email VARCHAR(255) NOT NULL UNIQUE,
+    -- username is not needed as this system uses email to log in
+    email VARCHAR(255) NOT NULL UNIQUE, 
     phone VARCHAR(30),
     password_hash VARCHAR(255) NOT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -35,7 +36,8 @@ CREATE TABLE Suppliers (
     contact_name VARCHAR(100),
     email VARCHAR(255),
     phone VARCHAR(30),
-    address VARCHAR(255),
+    -- Supplier address is stored as a single field because separate address components are not required.
+    address VARCHAR(255), 
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 -- Creates Products table
@@ -47,7 +49,8 @@ CREATE TABLE Products (
     sku VARCHAR(100) NOT NULL UNIQUE,
     description TEXT NULL,
     unit_price DECIMAL(10,2) NOT NULL,
-    quantity INT UNSIGNED NOT NULL DEFAULT 0,
+    -- Current quantity of the product available in inventory
+    quantity INT UNSIGNED NOT NULL DEFAULT 0, 
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT FK_Categories
@@ -63,8 +66,13 @@ CREATE TABLE Stock_Movements (
     movement_id INT UNSIGNED AUTO_INCREMENT NOT NULL PRIMARY KEY,
     product_id INT UNSIGNED NOT NULL,
     user_id INT UNSIGNED NOT NULL,
+    -- Type of stock movement:
+    -- stock_in adds quantity
+    -- stock_out subtracts quantity
+    -- adjustment sets the current stock quantity
     movement_type ENUM('stock_in', 'stock_out', 'adjustment') NOT NULL,
     description TEXT NULL,
+    -- Number of units affected by this movement
     quantity INT UNSIGNED NOT NULL DEFAULT 0,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 

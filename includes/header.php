@@ -24,7 +24,10 @@
         <?php echo htmlspecialchars($_SESSION["first_name"] . " " . $_SESSION["last_name"]); ?>
     </p>
     <span class="text-secondary">|</span>
-    <a class="nav-link text-danger p-0" href="auth/logout.php">Logout</a>
+    <form action="../auth/logout.php" method="post">
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION["csrf_token"], ENT_QUOTES, 'UTF-8') ?>">
+        <button type="submit" class="dropdown-item">Logout</button>
+    </form>
     </div>
 </header>
 <div class="container-fluid">
