@@ -58,6 +58,7 @@ try {
                                             class="btn btn-sm btn-warning">Edit</a>
 
                                         <form action="delete.php" method="post" onsubmit="return confirm('Are you sure you want to delete this category?');">
+                                            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION["csrf_token"], ENT_QUOTES, 'UTF-8') ?>">
                                             <input type="hidden" name="category_id" value="<?= $category["category_id"] ?>">
                                             <button type="submit" class="btn btn-sm btn-danger">
                                                 Delete

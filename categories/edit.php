@@ -1,5 +1,6 @@
 <?php
 require_once "../includes/auth_check.php";
+require_once "../includes/csrf.php";
 require_once "../config/db_connect.php";
 require_once "../includes/flash_messages.php";
 
@@ -61,6 +62,15 @@ try {
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    if (!validateCSRF()) {
+        set_flash_message(
+        'category',
+        'Your session may have expired or the form submission was invalid. Please try again.',
+        FLASH_ERROR
+        );
+        header("Location: index.php");
+        exit;
+    }
 
     $category_name = trim($_POST["category_name"] ?? "");
     $description = trim($_POST["description"] ?? "");
@@ -152,6 +162,7 @@ require_once "../includes/sidebar.php";
     <?php endif; ?>
 
     <form action="edit.php?id=<?= (int)$category_id ?>" method="post">
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION["csrf_token"], ENT_QUOTES, 'UTF-8') ?>">
         <input type="hidden" name="category_id" value="<?= htmlspecialchars((string)$category_id) ?>">
         <div class="form-group">
             <label>Category Name</label>

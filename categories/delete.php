@@ -1,6 +1,7 @@
 <?php
-require_once "../config/db_connect.php";
 require_once "../includes/auth_check.php";
+require_once "../includes/csrf.php";
+require_once "../config/db_connect.php";
 require_once "../includes/flash_messages.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -16,6 +17,16 @@ if (!in_array($_SESSION["role_name"], ["Admin", "Staff"], true)) {
     header("Location: index.php");
     exit;
 }
+
+if (!validateCSRF()) {
+        set_flash_message(
+        'category',
+        'Your session may have expired or the form submission was invalid. Please try again.',
+        FLASH_ERROR
+        );
+        header("Location: index.php");
+        exit;
+    }
 
 $category_id = filter_var(
     $_POST["category_id"] ?? null,
