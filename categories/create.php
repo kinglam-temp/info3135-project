@@ -92,7 +92,7 @@ require_once "../includes/sidebar.php";
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION["csrf_token"], ENT_QUOTES, 'UTF-8') ?>">
         <div class="form-group">
             <label>Category Name</label>
-            <input type="text" name="category_name" maxlength="100" class="form-control <?php echo (!empty($category_name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($category_name); ?>">
+            <input type="text" name="category_name" maxlength="100" required class="form-control <?php echo (!empty($category_name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($category_name); ?>">
             <span class="invalid-feedback">
                 <?= htmlspecialchars($category_name_err, ENT_QUOTES, 'UTF-8') ?>
             </span>
