@@ -93,7 +93,7 @@ require_once "../includes/sidebar.php";
         <div class="form-group">
             <label for="category_name">Category Name</label>
             <input type="text" name="category_name" id="category_name" maxlength="100" required class="form-control <?php echo (!empty($category_name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($category_name); ?>">
-            <span class="invalid-feedback">
+            <span class="invalid-feedback" id="category_name_err">
                 <?= htmlspecialchars($category_name_err, ENT_QUOTES, 'UTF-8') ?>
             </span>
         </div>
