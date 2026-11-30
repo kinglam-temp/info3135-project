@@ -34,7 +34,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $category_name_err = "Please enter a category name.";
     } else if (!preg_match("/^[\p{L}\p{N}\s&'-]+$/u", $category_name)) {
         $category_name_err = "Category name contains invalid characters.";
-    }
+    } else if (mb_strlen($category_name) > 100) {
+        $category_name_err = "Category name cannot exceed 100 characters.";
+    } 
     $sql = "SELECT category_name FROM categories WHERE category_name = :category_name";
     try {
         $stmt = $pdo->prepare($sql);
@@ -49,7 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (mb_strlen($description) > 500) {
     $description_err = "Description cannot exceed 500 characters.";
     }
-    
+
     if (empty($category_name_err) && empty($description_err) && empty($category_err)) {
         $sql = "INSERT INTO categories (category_name, description) VALUES (:category_name, :description)";
         try {
@@ -91,7 +93,7 @@ require_once "../includes/sidebar.php";
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION["csrf_token"], ENT_QUOTES, 'UTF-8') ?>">
         <div class="form-group">
             <label>Category Name</label>
-            <input type="text" name="category_name" class="form-control <?php echo (!empty($category_name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($category_name); ?>">
+            <input type="text" name="category_name" maxlength="100" class="form-control <?php echo (!empty($category_name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($category_name); ?>">
             <span class="invalid-feedback">
                 <?= htmlspecialchars($category_name_err, ENT_QUOTES, 'UTF-8') ?>
             </span>
