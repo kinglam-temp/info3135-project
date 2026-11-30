@@ -60,7 +60,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 ':category_name' => $category_name,
                 ':description' => $description
             ]);
-            $category_name = $description = "";
             set_flash_message(
                 'category',
                 'Category successfully created',
