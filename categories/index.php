@@ -1,14 +1,10 @@
 <?php
 require_once "../includes/auth_check.php";
 require_once "../includes/flash_messages.php";
-require_once "../includes/header.php";
-require_once "../includes/sidebar.php";
 require_once "../config/db_connect.php";
-
 
 $categories = [];
 $category_err = "";
-
 
 $sql = "SELECT category_id, category_name, description, created_at
         FROM categories
@@ -21,6 +17,8 @@ try {
     error_log("Category database error: " . $e->getMessage());
     $category_err = "Something went wrong. Please try again later.";
 }
+require_once "../includes/header.php";
+require_once "../includes/sidebar.php";
 ?>
 
 <main class="col-md-10">
