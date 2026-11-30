@@ -39,7 +39,7 @@ require_once "../includes/sidebar.php";
                     <thead>
                         <tr>
                             <th>Category Name</th>
-                            <th>Description</th>
+                            <th style="width: 35%;">Description</th>
                             <th>Created At</th>
                             <th>Actions</th>
                         </tr>
@@ -48,7 +48,7 @@ require_once "../includes/sidebar.php";
                         <?php foreach ($categories as $category): ?>
                             <tr>
                                 <td><?= htmlspecialchars($category["category_name"]) ?></td>
-                                <td><?= htmlspecialchars($category["description"] ?? "") ?></td>
+                                <td style="max-width: 350px; overflow-wrap: anywhere;"><?= htmlspecialchars($category["description"] ?? "") ?></td>
                                 <td><?= htmlspecialchars($category["created_at"]) ?></td>
                                 <td>
                                     <div class="d-flex gap-2">

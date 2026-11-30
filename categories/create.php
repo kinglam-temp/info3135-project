@@ -46,7 +46,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         error_log("Category database error: " . $e->getMessage());
         $category_err = "Something went wrong. Please try again later.";
     }
-
+    if (mb_strlen($description) > 500) {
+    $description_err = "Description cannot exceed 500 characters.";
+    }
+    
     if (empty($category_name_err) && empty($description_err) && empty($category_err)) {
         $sql = "INSERT INTO categories (category_name, description) VALUES (:category_name, :description)";
         try {
@@ -95,8 +98,9 @@ require_once "../includes/sidebar.php";
         </div>
         <div class="form-group">
             <label>Description</label>
-            <textarea name="description" class="form-control <?php echo (!empty($description_err)) ? 'is-invalid' : ''; ?>"><?php echo htmlspecialchars($description); ?></textarea>
-            <span class="invalid-feedback">
+            <textarea name="description" id="description" maxlength="500" class="form-control <?php echo (!empty($description_err)) ? 'is-invalid' : ''; ?>"><?php echo htmlspecialchars($description); ?></textarea>
+            <span id="characterCount"></span>
+            <span class="invalid-feedback" id="description_err">
                 <?= htmlspecialchars($description_err, ENT_QUOTES, 'UTF-8') ?>
             </span>
         </div>
@@ -105,5 +109,5 @@ require_once "../includes/sidebar.php";
         </div>
     </form>
 </main>
-
+<script src="../js/description-counter.js" defer></script>
 <?php require_once "../includes/footer.php"; ?>
