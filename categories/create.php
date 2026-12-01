@@ -36,17 +36,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $category_name_err = "Category name contains invalid characters.";
     } elseif (mb_strlen($category_name) > 100) {
         $category_name_err = "Category name cannot exceed 100 characters.";
-    } 
-    $sql = "SELECT category_name FROM categories WHERE category_name = :category_name";
-    try {
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([':category_name' => $category_name]);
-        if ($stmt->fetchColumn()) {
-            $category_name_err = "This category name already exists.";
+    }
+    if (empty($category_name_err)) {
+        $sql = "SELECT category_name FROM categories WHERE category_name = :category_name";
+        try {
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([':category_name' => $category_name]);
+            if ($stmt->fetchColumn()) {
+                $category_name_err = "This category name already exists.";
+            }
+        } catch (PDOException $e) {
+            error_log("Category database error: " . $e->getMessage());
+            $category_err = "Something went wrong. Please try again later.";
         }
-    } catch (PDOException $e) {
-        error_log("Category database error: " . $e->getMessage());
-        $category_err = "Something went wrong. Please try again later.";
     }
     if (mb_strlen($description) > 500) {
     $description_err = "Description cannot exceed 500 characters.";
