@@ -91,9 +91,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if ($category_name === "") {
         $category_name_err = "Please enter a category name.";
-    } else if (!preg_match("/^[\p{L}\p{N}\s&'-]+$/u", $category_name)) {
+    } elseif (!preg_match("/^[\p{L}\p{N}\s&'-]+$/u", $category_name)) {
         $category_name_err = "Category name contains invalid characters.";
-    } else if (mb_strlen($category_name) > 100) {
+    } elseif (mb_strlen($category_name) > 100) {
         $category_name_err = "Category name cannot exceed 100 characters.";
     } 
     if (empty($category_name_err)) {
