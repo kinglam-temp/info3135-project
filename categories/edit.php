@@ -61,7 +61,7 @@ try {
     exit;
 }
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (!validateCSRF()) {
         set_flash_message(
         'category',
@@ -74,7 +74,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $category_name = trim($_POST["category_name"] ?? "");
     $description = trim($_POST["description"] ?? "");
-    
+
     $category_id = filter_var(
         $_POST["category_id"] ?? null,
         FILTER_VALIDATE_INT,

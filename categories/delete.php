@@ -19,14 +19,14 @@ if (!in_array($_SESSION["role_name"], ["Admin", "Staff"], true)) {
 }
 
 if (!validateCSRF()) {
-        set_flash_message(
-        'category',
-        'Your session may have expired or the form submission was invalid. Please try again.',
-        FLASH_ERROR
-        );
-        header("Location: index.php");
-        exit;
-    }
+    set_flash_message(
+    'category',
+    'Your session may have expired or the form submission was invalid. Please try again.',
+    FLASH_ERROR
+    );
+    header("Location: index.php");
+    exit;
+}
 
 $category_id = filter_var(
     $_POST["category_id"] ?? null,
@@ -47,7 +47,7 @@ if ($category_id === false) {
 $sql = "DELETE FROM categories WHERE category_id = :category_id";
 try {
     $stmt = $pdo->prepare($sql);
-    $stmt->execute(["category_id" => $category_id]);
+    $stmt->execute([":category_id" => $category_id]);
     if ($stmt->rowCount() > 0) {
         set_flash_message(
             'category',
