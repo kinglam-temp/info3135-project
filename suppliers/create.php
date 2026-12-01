@@ -106,7 +106,7 @@ require_once "../includes/sidebar.php";
     </div>
 
     <?php if (!empty($supplier_err)): ?>
-    <div class="alert alert-danger">
+    <div class="alert alert-danger" id="supplier_err">
         <?= htmlspecialchars($supplier_err, ENT_QUOTES, 'UTF-8') ?>
     </div>
     <?php endif; ?>

@@ -85,7 +85,7 @@ require_once "../includes/sidebar.php";
     </div>
 
     <?php if (!empty($category_err)): ?>
-    <div class="alert alert-danger">
+    <div class="alert alert-danger" id="category_err">
         <?= htmlspecialchars($category_err, ENT_QUOTES, 'UTF-8') ?>
     </div>
     <?php endif; ?>

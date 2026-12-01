@@ -74,20 +74,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $category_name = trim($_POST["category_name"] ?? "");
     $description = trim($_POST["description"] ?? "");
+    
     $category_id = filter_var(
         $_POST["category_id"] ?? null,
         FILTER_VALIDATE_INT,
         ["options" => ["min_range" => 1]]
     );
-    if ($category_id === false) {
-    set_flash_message(
-        'category',
-        'Invalid category ID.',
-        FLASH_ERROR
-    );
-    header("Location: index.php");
-    exit;
-    }
 
     if ($category_name === "") {
         $category_name_err = "Please enter a category name.";
@@ -112,11 +104,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             error_log("Category database error: " . $e->getMessage());
             $category_err = "Something went wrong. Please try again later.";
         }
-        if (mb_strlen($description) > 500) {
-            $description_err = "Description cannot exceed 500 characters.";
-        }
     }
-    
+    if (mb_strlen($description) > 500) {
+            $description_err = "Description cannot exceed 500 characters.";
+    }
+
     if (empty($category_name_err) && empty($description_err) && empty($category_err)) {
         $sql = "UPDATE categories
         SET category_name = :category_name,
@@ -155,20 +147,19 @@ require_once "../includes/sidebar.php";
     </div>
 
     <?php if (!empty($category_err)): ?>
-    <div class="alert alert-danger">
+    <div class="alert alert-danger" id="category_err">
         <?= htmlspecialchars($category_err, ENT_QUOTES, 'UTF-8') ?>
     </div>
     <?php endif; ?>
 
     <?php if (!empty($category_info)): ?>
-    <div class="alert alert-info">
+    <div class="alert alert-info" id="category_info">
         <?= htmlspecialchars($category_info, ENT_QUOTES, 'UTF-8') ?>
     </div>
     <?php endif; ?>
 
     <form action="edit.php?id=<?= (int)$category_id ?>" method="post">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION["csrf_token"], ENT_QUOTES, 'UTF-8') ?>">
-        <input type="hidden" name="category_id" value="<?= htmlspecialchars((string)$category_id) ?>">
         <div class="form-group">
             <label for="category_name">Category Name</label>
             <input type="text" name="category_name" id="category_name" maxlength="100" required class="form-control <?php echo (!empty($category_name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($category_name); ?>">
