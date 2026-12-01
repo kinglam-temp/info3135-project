@@ -184,8 +184,9 @@ require_once "../includes/sidebar.php";
                 <?= htmlspecialchars($$description_err, ENT_QUOTES, 'UTF-8') ?>
             </span>
         </div>
-        <div class="form-group">
-            <input type="submit" class="btn btn-primary" value="Submit">
+       <div class="d-flex justify-content-between">
+            <a href="index.php" class="btn btn-secondary">Cancel</a>
+            <input type="submit" class="btn btn-primary" value="Save Changes">
         </div>
     </form>
 </main>
