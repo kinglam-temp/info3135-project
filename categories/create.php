@@ -81,7 +81,7 @@ require_once "../includes/sidebar.php";
 
 <main class="col-md-10">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1>Add Categories</h1>
+        <h1>Add Category</h1>
     </div>
 
     <?php if (!empty($category_err)): ?>
