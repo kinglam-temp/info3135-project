@@ -88,7 +88,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $quantity_err = "Quantity must be a non-negative integer.";
     }
 
-    if (empty($category_id_err)) {
+    if ($category_id === "") {
         $category_id_err = "Category can't be empty.";
     } elseif (filter_var($category_id, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1, "max_range" => 4294967295]]) === false) {
         $category_id_err = "Category ID must be a positive integer.";
@@ -107,7 +107,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 
-    if (empty($supplier_id_err)) {
+    if ($supplier_id === "") {
         $supplier_id_err = "Supplier can't be empty.";
     } elseif (filter_var($supplier_id, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1, "max_range" => 4294967295]]) === false) {
         $supplier_id_err = "Supplier ID must be a positive integer.";
