@@ -121,7 +121,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $sku_err = "This product SKU already exists.";
             }
         } catch (PDOException $e) {
-            error_log("product database error: " . $e->getMessage());
+            error_log("Product database error: " . $e->getMessage());
             $product_err = "Something went wrong. Please try again later.";
         }
     }

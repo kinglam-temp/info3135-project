@@ -72,6 +72,7 @@ CREATE TABLE Stock_Movements (
     -- adjustment sets the current stock quantity
     movement_type ENUM('stock_in', 'stock_out', 'adjustment') NOT NULL,
     description TEXT NULL,
+    previous_quantity INT UNSIGNED NOT NULL DEFAULT 0,
     -- Number of units affected by this movement
     quantity INT UNSIGNED NOT NULL DEFAULT 0,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,

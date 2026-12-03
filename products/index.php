@@ -71,7 +71,9 @@ require_once "../includes/sidebar.php";
                                 <td>
                                     <div class="d-flex gap-2">
                                         <a href="edit.php?id=<?= $product["product_id"] ?>"
-                                            class="btn btn-sm btn-warning">Edit</a>
+                                            class="btn btn-sm btn-primary">Edit</a>
+                                        <a href="adjust_stock.php?id=<?= $product["product_id"] ?>"
+                                            class="btn btn-sm btn-warning">Adjust Stock</a>
 
                                         <form action="delete.php" method="post" onsubmit="return confirm('Are you sure you want to delete this product?');">
                                             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION["csrf_token"], ENT_QUOTES, 'UTF-8') ?>">
