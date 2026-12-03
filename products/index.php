@@ -125,7 +125,7 @@ require_once "../includes/sidebar.php";
                         </span>
                     </div>
                 </div>
-                <div class="row mb-3" >
+                <div class="row mb-3">
                     <div class="col-md-6">
                         <div class="form-group mb-3">
                             <label for="category_id" class="form-label">Category</label>
@@ -224,9 +224,13 @@ require_once "../includes/sidebar.php";
                     <tbody>
                         <?php foreach ($products as $product): ?>
                             <tr>
-                                <td><?= htmlspecialchars($product["product_name"], ENT_QUOTES, 'UTF-8') ?></td>
+                                <td>
+                                    <a href="view.php?id=<?= $product["product_id"] ?>" class="text-decoration-none">
+                                        <?= htmlspecialchars($product["product_name"], ENT_QUOTES, 'UTF-8') ?>
+                                    </a>
+                                </td>
                                 <td><?= htmlspecialchars($product["sku"], ENT_QUOTES, 'UTF-8') ?></td>
-                                <td><?= htmlspecialchars($product["unit_price"], ENT_QUOTES, 'UTF-8') ?></td>
+                                <td><?= number_format($product["unit_price"], 2) ?></td>
                                 <td><?= htmlspecialchars($product["quantity"], ENT_QUOTES, 'UTF-8') ?></td>
                                 <td><?= htmlspecialchars($product["category_name"], ENT_QUOTES, 'UTF-8') ?></td>
                                 <td><?= htmlspecialchars($product["supplier_name"], ENT_QUOTES, 'UTF-8') ?></td>
