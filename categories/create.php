@@ -94,14 +94,14 @@ require_once "../includes/sidebar.php";
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION["csrf_token"], ENT_QUOTES, 'UTF-8') ?>">
         <div class="form-group">
             <label for="category_name">Category Name</label>
-            <input type="text" name="category_name" id="category_name" maxlength="100" required class="form-control <?php echo (!empty($category_name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($category_name); ?>">
+            <input type="text" name="category_name" id="category_name" maxlength="100" required class="form-control <?php echo (!empty($category_name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($category_name, ENT_QUOTES, 'UTF-8'); ?>">
             <span class="invalid-feedback" id="category_name_err">
                 <?= htmlspecialchars($category_name_err, ENT_QUOTES, 'UTF-8') ?>
             </span>
         </div>
         <div class="form-group">
             <label for="description">Description</label>
-            <textarea name="description" id="description" maxlength="500" class="form-control <?php echo (!empty($description_err)) ? 'is-invalid' : ''; ?>"><?php echo htmlspecialchars($description); ?></textarea>
+            <textarea name="description" id="description" maxlength="500" class="form-control <?php echo (!empty($description_err)) ? 'is-invalid' : ''; ?>"><?php echo htmlspecialchars($description, ENT_QUOTES, 'UTF-8'); ?></textarea>
             <span id="characterCount"></span>
             <span class="invalid-feedback" id="description_err">
                 <?= htmlspecialchars($description_err, ENT_QUOTES, 'UTF-8') ?>

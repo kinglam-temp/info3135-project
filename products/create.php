@@ -210,7 +210,7 @@ require_once "../includes/sidebar.php";
         </div>
         <div class="form-group">
             <label for="category_id">Category</label>
-            <select name="category_id" id="category_id" class="form-select <?= !empty($category_id_err) ? 'is-invalid' : '' ?>">
+            <select name="category_id" id="category_id" required class="form-select <?= !empty($category_id_err) ? 'is-invalid' : '' ?>">
                 <?php foreach ($categories as $category): ?>
                     <option value="<?= $category['category_id'] ?>"
                         <?= ($category_id == $category['category_id']) ? 'selected' : '' ?>>
@@ -224,7 +224,7 @@ require_once "../includes/sidebar.php";
         </div>
         <div class="form-group">
             <label for="supplier_id">Supplier</label>
-            <select name="supplier_id" id="supplier_id" class="form-select <?= !empty($supplier_id_err) ? 'is-invalid' : '' ?>">
+            <select name="supplier_id" id="supplier_id" required class="form-select <?= !empty($supplier_id_err) ? 'is-invalid' : '' ?>">
                 <?php foreach ($suppliers as $supplier): ?>
                     <option value="<?= $supplier['supplier_id'] ?>"
                         <?= ($supplier_id == $supplier['supplier_id']) ? 'selected' : '' ?>>

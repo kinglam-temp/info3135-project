@@ -181,35 +181,35 @@ require_once "../includes/sidebar.php";
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION["csrf_token"], ENT_QUOTES, 'UTF-8') ?>">
         <div class="form-group">
             <label for="supplier_name">Supplier Name</label>
-            <input type="text" name="supplier_name" id="supplier_name" maxlength="100" required class="form-control <?php echo (!empty($supplier_name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($supplier_name); ?>">
+            <input type="text" name="supplier_name" id="supplier_name" maxlength="100" required class="form-control <?php echo (!empty($supplier_name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($supplier_name, ENT_QUOTES, 'UTF-8'); ?>">
             <span class="invalid-feedback" id="supplier_name_err">
                 <?= htmlspecialchars($supplier_name_err, ENT_QUOTES, 'UTF-8') ?>
             </span>
         </div>
         <div class="form-group">
             <label for="contact_name">Contact Name</label>
-            <input type="text" name="contact_name" id="contact_name" maxlength="100" class="form-control <?php echo (!empty($contact_name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($contact_name); ?>">
+            <input type="text" name="contact_name" id="contact_name" maxlength="100" class="form-control <?php echo (!empty($contact_name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($contact_name, ENT_QUOTES, 'UTF-8'); ?>">
             <span class="invalid-feedback" id="contact_name_err">
                 <?= htmlspecialchars($contact_name_err, ENT_QUOTES, 'UTF-8') ?>
             </span>
         </div>
         <div class="form-group">
             <label for="email">Email</label>
-            <input type="email" name="email" id="email" maxlength="255" class="form-control <?php echo (!empty($email_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($email); ?>">
+            <input type="email" name="email" id="email" maxlength="255" class="form-control <?php echo (!empty($email_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8'); ?>">
             <span class="invalid-feedback" id="email_err">
                 <?= htmlspecialchars($email_err, ENT_QUOTES, 'UTF-8') ?>
             </span>
         </div>
         <div class="form-group">
             <label for="phone">Phone</label>
-            <input type="tel" name="phone" id="phone" maxlength="30" class="form-control <?php echo (!empty($phone_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($phone); ?>">
+            <input type="tel" name="phone" id="phone" maxlength="30" class="form-control <?php echo (!empty($phone_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($phone, ENT_QUOTES, 'UTF-8'); ?>">
             <span class="invalid-feedback" id="phone_err">
                 <?= htmlspecialchars($phone_err, ENT_QUOTES, 'UTF-8') ?>
             </span>
         </div>
         <div class="form-group">
             <label for="address">Address</label>
-            <textarea name="address" id="address" maxlength="255" class="form-control <?php echo (!empty($address_err)) ? 'is-invalid' : ''; ?>"><?php echo htmlspecialchars($address); ?></textarea>
+            <textarea name="address" id="address" maxlength="255" class="form-control <?php echo (!empty($address_err)) ? 'is-invalid' : ''; ?>"><?php echo htmlspecialchars($address, ENT_QUOTES, 'UTF-8'); ?></textarea>
             <span class="invalid-feedback" id="address_err">
                 <?= htmlspecialchars($address_err, ENT_QUOTES, 'UTF-8') ?>
             </span>
