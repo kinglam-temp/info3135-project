@@ -9,23 +9,27 @@ $role_id = "";
 
 if($_SERVER["REQUEST_METHOD"] == "POST"){
 
-    if (empty(trim($_POST["first_name"]))) {
+    $first_name = trim($_POST["first_name"] ?? "");
+    $last_name = trim($_POST["last_name"] ?? "");
+    $email = trim($_POST["email"] ?? "");
+
+    if ($first_name === "") {
     $first_name_err = "Please enter your first name.";
-    } else {
-        $first_name = trim($_POST["first_name"]);
+    } elseif (strlen($first_name) > 50) {
+        $first_name_err = "First name cannot exceed 50 characters.";
     }
-
-    if (empty(trim($_POST["last_name"]))) {
+    if ($last_name === "") {
     $last_name_err = "Please enter your last name.";
-    } else {
-        $last_name = trim($_POST["last_name"]);
+    } elseif (strlen($last_name) > 50) {
+        $last_name_err = "Last name cannot exceed 50 characters.";
     }
 
-    $email = trim($_POST["email"]);
-    if (empty(trim($_POST["email"]))){
+    if ($email === ""){
         $email_err = "Please enter an email.";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)){
         $email_err = "Email must be in correct format";
+    } elseif (strlen($email) > 255) {
+        $email_err = "Email cannot exceed 255 characters.";
     } else {
         $sql = "SELECT user_id FROM users WHERE email = :email";
         try {
@@ -34,8 +38,6 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
             if ($stmt->fetchColumn()) {
                 $email_err = "This email is already registered.";
-            } else {
-                $email = trim($_POST["email"]);
             }
 
 
@@ -102,17 +104,17 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
             <div class="form-group">
                 <label>First Name</label>
-                <input type="text" name="first_name" class="form-control <?php echo (!empty($first_name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($first_name); ?>">
+                <input type="text" name="first_name" maxlength="50" class="form-control <?php echo (!empty($first_name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($first_name); ?>">
                 <span class="invalid-feedback"><?php echo $first_name_err; ?></span>
             </div>
             <div class="form-group">
                 <label>Last Name</label>
-                <input type="text" name="last_name" class="form-control <?php echo (!empty($last_name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($last_name); ?>">
+                <input type="text" name="last_name" maxlength="50" class="form-control <?php echo (!empty($last_name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($last_name); ?>">
                 <span class="invalid-feedback"><?php echo $last_name_err; ?></span>
             </div>
             <div class="form-group">
                 <label>Email</label>
-                <input type="email" name="email" class="form-control <?php echo (!empty($email_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($email); ?>">
+                <input type="email" name="email" maxlength="50" class="form-control <?php echo (!empty($email_err)) ? 'is-invalid' : ''; ?>" value="<?php echo htmlspecialchars($email); ?>">
                 <span class="invalid-feedback"><?php echo $email_err; ?></span>
             </div>    
             <div class="form-group">
