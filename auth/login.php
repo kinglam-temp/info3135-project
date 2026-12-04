@@ -6,6 +6,7 @@ if (isset($_SESSION["user_id"])) {
 }
 require_once "../config/db_connect.php";
 require_once "../includes/csrf.php";
+require_once "../includes/flash_messages.php";
 
 $email = $password = "";
 $email_err = $password_err = $login_err = "";
@@ -79,7 +80,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </head>
 
 <body>
+    
     <div class="wrapper">
+        <?php display_flash_message('login');?>
         <h2>Login</h2>
         <p>Please fill in your credentials to login.</p>
 
@@ -108,5 +111,5 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </form>
     </div>
 </body>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </html>

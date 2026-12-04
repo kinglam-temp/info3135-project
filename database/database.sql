@@ -14,7 +14,6 @@ CREATE TABLE Users (
     last_name VARCHAR(50) NOT NULL,
     -- username is not needed as this system uses email to log in
     email VARCHAR(255) NOT NULL UNIQUE, 
-    phone VARCHAR(30),
     password_hash VARCHAR(255) NOT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 

@@ -1,6 +1,6 @@
 <?php
 require_once "../config/db_connect.php";
-
+require_once "../includes/password_validation.php";
 
 $first_name = $last_name = $email = $password = $confirm_password = "";
 $first_name_err = $last_name_err = $email_err = $password_err = $confirm_password_err = "";
@@ -45,21 +45,14 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         }
     }
 
-    if(empty(trim($_POST["password"]))){
-        $password_err = "Please enter a password.";     
-    } elseif(strlen(trim($_POST["password"])) < 8){
-        $password_err = "Password must have at least 8 characters.";
-    } else{
-        $password = trim($_POST["password"]);
-    }
+    $password = $_POST["password"] ?? "";
+    $password_err = validate_password($password);
+    $confirm_password = $_POST["confirm_password"] ?? "";
 
-    if(empty(trim($_POST["confirm_password"]))){
-        $confirm_password_err = "Please confirm password.";     
-    } else{
-        $confirm_password = trim($_POST["confirm_password"]);
-        if(empty($password_err) && ($password != $confirm_password)){
-            $confirm_password_err = "Passwords do not match.";
-        }
+    if ($confirm_password === "") {
+        $confirm_password_err = "Please confirm password.";
+    } elseif (empty($password_err) && $password !== $confirm_password) {
+        $confirm_password_err = "Passwords do not match.";
     }
 
     if(empty($first_name_err) && empty($last_name_err) && empty($email_err) && empty($password_err) && empty($confirm_password_err) && empty($register_err)){
