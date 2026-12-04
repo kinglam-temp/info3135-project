@@ -35,8 +35,9 @@ require_once "../includes/sidebar.php";
 
 <main class="col-md-10">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1>Users</h1>
-        <?php display_flash_message('user');?>
+        <h1>Users</h1>    
+        <?php display_flash_message('user');?>                                  
+        <a href="change_role.php" class="btn btn-sm btn-warning">Change User Role</a>
     </div>
     <?php if (!empty($user_err)): ?>
         <div class="alert alert-danger">
@@ -53,7 +54,7 @@ require_once "../includes/sidebar.php";
                             <th>Role</th>
                             <th>Email</th>
                             <th>Created At</th>
-                            <th>Actions</th>
+
                         </tr>
                     </thead>
                     <tbody>
@@ -63,12 +64,6 @@ require_once "../includes/sidebar.php";
                                 <td><?= htmlspecialchars($user["role_name"], ENT_QUOTES, 'UTF-8') ?></td>
                                 <td><?= htmlspecialchars($user["email"], ENT_QUOTES, 'UTF-8') ?></td>
                                 <td><?= htmlspecialchars($user["created_at"], ENT_QUOTES, 'UTF-8') ?></td>
-                                <td>
-                                    <div class="d-flex gap-2">
-                                        <a href="change_role.php?id=<?= $user["user_id"] ?>"
-                                            class="btn btn-sm btn-warning">Change Role</a>
-                                    </div>
-                                </td>
                             </tr>
                         <?php endforeach; ?>
 
