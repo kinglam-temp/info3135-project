@@ -20,9 +20,9 @@
     <h2>Inventory Management System</h2>
 
     <div class="d-flex align-items-center gap-2">
-    <p class="mb-0">
+    <a href="../users/profile.php" class="text-decoration-none mb-0">
         <?php echo htmlspecialchars($_SESSION["first_name"] . " " . $_SESSION["last_name"]); ?>
-    </p>
+    </a>
     <span class="text-secondary">|</span>
     <form action="../auth/logout.php" method="post">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION["csrf_token"], ENT_QUOTES, 'UTF-8') ?>">

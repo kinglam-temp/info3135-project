@@ -3,16 +3,6 @@ require_once "../includes/auth_check.php";
 require_once "../config/db_connect.php";
 require_once "../includes/flash_messages.php";
 
-if (!in_array($_SESSION["role_name"], ["Admin", "Staff"], true)) {
-    set_flash_message(
-        'product',
-        'You do not have permission to perform this action.',
-        FLASH_ERROR
-    );
-    header("Location: index.php");
-    exit;
-}
-
 $product_id = filter_var(
     $_GET["id"] ?? null,
     FILTER_VALIDATE_INT,
