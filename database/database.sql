@@ -71,7 +71,7 @@ CREATE TABLE Stock_Movements (
     -- adjustment sets the current stock quantity
     movement_type ENUM('stock_in', 'stock_out', 'adjustment') NOT NULL,
     description TEXT NULL,
-    previous_quantity INT UNSIGNED NOT NULL DEFAULT 0,
+    previous_quantity INT UNSIGNED NOT NULL,
     -- Number of units affected by this movement
     quantity INT UNSIGNED NOT NULL DEFAULT 0,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -84,3 +84,19 @@ CREATE TABLE Stock_Movements (
         FOREIGN KEY (product_id)
         REFERENCES products(product_id)
 );
+
+-- Insert Admin, Staff, Viewer Roles into table
+INSERT INTO roles (role_name)
+VALUES
+    ('Admin'),
+    ('Staff'),
+    ('Viewer');
+
+-- Insert an admin account to initialize the system
+INSERT INTO users (role_id, first_name, last_name, email, password_hash)
+SELECT role_id, 'Admin', 'Account', 'admin@example.com', '$2y$12$fwHGenghxrlHUkHk5Ww0tuIjER6fZloMbef/rSBoX7mehhVkT2V6K'
+FROM roles
+WHERE role_name = 'Admin';
+
+
+ 
